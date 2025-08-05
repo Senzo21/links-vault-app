@@ -1,18 +1,40 @@
-import React from 'react';
+// src/components/SearchBar.tsx
+import React, { useState, useEffect } from 'react';
 
-interface Props {
-  searchTerm: string;
-  setSearchTerm: (term: string) => void;
+interface SearchBarProps {
+  onSearch: (term: string) => void;
+  onClear: () => void;
 }
 
-const SearchBar: React.FC<Props> = ({ searchTerm, setSearchTerm }) => {
+const SearchBar: React.FC<SearchBarProps> = ({ onSearch, onClear }) => {
+  const [input, setInput] = useState('');
+
+  // Trigger live filtering
+  useEffect(() => {
+    onSearch(input);
+  }, [input]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSearch(input);
+  };
+
+  const handleClear = () => {
+    setInput('');
+    onClear();
+  };
+
   return (
-    <input
-      type="text"
-      placeholder="Search links..."
-      value={searchTerm}
-      onChange={e => setSearchTerm(e.target.value)}
-    />
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        placeholder="Search links..."
+        value={input}
+        onChange={e => setInput(e.target.value)}
+      />
+      <button type="submit">Search</button>
+      <button type="button" onClick={handleClear}>Clear</button>
+    </form>
   );
 };
 

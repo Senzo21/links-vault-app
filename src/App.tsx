@@ -32,6 +32,22 @@ const App: React.FC = () => {
     setLinks(prev => [...prev, newLink]);
   };
 
+  const updateLink = (id: number, updatedLink: Link) => {
+    setLinks(prev => prev.map(link => (link.id === id ? updatedLink : link)));
+  };
+
+  const deleteLink = (id: number) => {
+    setLinks(prev => prev.filter(link => link.id !== id));
+  };
+
+  const handleSearch = (term: string) => {
+    setSearchTerm(term);
+  };
+
+  const handleClearSearch = () => {
+    setSearchTerm('');
+  };
+
   const filteredLinks = links.filter(link =>
     link.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
     link.url.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -42,9 +58,9 @@ const App: React.FC = () => {
   return (
     <div>
       <h1>Links Vault</h1>
-      <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      <SearchBar onSearch={handleSearch} onClear={handleClearSearch} />
       <LinkForm addLink={addLink} />
-      <LinkList links={filteredLinks} />
+      <LinkList links={filteredLinks} updateLink={updateLink} deleteLink={deleteLink} />
     </div>
   );
 };
